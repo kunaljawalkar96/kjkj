@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SIP THEORY: each flavour owns the whole screen; cream + espresso neutrals carry the shop below. */
+html { scroll-behavior: auto; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body { @apply font-sans antialiased; background: #14110F; color: #F3ECE2; overflow-x: clip; }
+* { min-width: 0; }
+:focus-visible { outline: 3px solid #FFD24A; outline-offset: 3px; border-radius: 999px; }
+
+.hero { touch-action: pan-y; }
+.hero-bg {
+  background: radial-gradient(120% 90% at 50% 45%, var(--bg-mid) 0%, var(--bg-deep) 68%);
+}
+.grain {
+  opacity: .18; mix-blend-mode: overlay;
+  background-image: radial-gradient(rgba(255,255,255,.5) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+[data-p], [data-cup], [data-word] { will-change: transform, opacity; }
+
+/* "film" layer: liquid, bubbles, light, ambience */
+.wave { animation: wave 4.5s linear infinite; }
+.wave-b { animation-duration: 6.5s; }
+.wave-c { animation-duration: 9s; }
+@keyframes wave { to { transform: translateX(-120px); } }
+.bub { opacity: 0; animation: bub 4s ease-in infinite; }
+@keyframes bub { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .6; } 100% { transform: translateY(-230px); opacity: 0; } }
+.sweep { animation: sweep 5.5s ease-in-out infinite; }
+@keyframes sweep { 0% { transform: translateX(0); } 45%, 100% { transform: translateX(420px); } }
+.glow { animation: glow 4s ease-in-out infinite alternate; }
+@keyframes glow { from { opacity: .3; transform: translate(-50%,-50%) scale(.92); } to { opacity: .6; transform: translate(-50%,-50%) scale(1.06); } }
+.rays { animation: spin 60s linear infinite; }
+@keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+.mote { position: absolute; bottom: -20px; border-radius: 999px; background: rgba(255,255,255,.55); animation: mote linear infinite; }
+@keyframes mote { 0% { transform: translate(0,0); opacity: 0; } 10% { opacity: .7; } 100% { transform: translate(30px,-110svh); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
